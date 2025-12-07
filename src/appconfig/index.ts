@@ -14,3 +14,5 @@ export const appChainConfig = {
 } as const;
 
 export const INPUT_DECIMALS = 18;
+export const VALIDATOR_NUMBER = 68;
+export const MONAD_CHAIN_ID = 143;

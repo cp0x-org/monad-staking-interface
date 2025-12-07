@@ -33,12 +33,10 @@ export default function App() {
       <Locales>
         <NavigationScroll>
           <AuthProvider>
-            <DynamicApolloProvider>
-              <Notistack>
-                <RouterProvider router={router} />
-                <Snackbar />
-              </Notistack>
-            </DynamicApolloProvider>
+            <Notistack>
+              <RouterProvider router={router} />
+              <Snackbar />
+            </Notistack>
           </AuthProvider>
         </NavigationScroll>
       </Locales>

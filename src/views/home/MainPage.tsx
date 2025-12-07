@@ -1,24 +1,33 @@
-import { useNavigate } from 'react-router-dom';
-
 import Box from '@mui/material/Box';
-import { Typography, CircularProgress, Paper, Stack, useTheme, Card, Tabs, Tab } from '@mui/material';
+import { CircularProgress, Paper, Tabs, Tab, useTheme } from '@mui/material';
 import Grid from '@mui/material/Grid';
-import TabPanel from './components/TabPanel';
 import React, { useState } from 'react';
-import { formatEther } from 'viem';
-import { useBalanceData } from 'hooks/useBalanceData';
-import StakeActionForms from 'views/home/staketab/StakeActionForms';
-import LockActionForms from 'views/home/locktab/LockActionForms';
 import SummarySection from 'views/home/info/Summary';
+import { useValidator } from 'hooks/useValidator';
+import { MONAD_CHAIN_ID, VALIDATOR_NUMBER } from '@/appconfig';
+import { useAccount, useBalance } from 'wagmi';
+import { useDelegator } from 'hooks/useDelegator';
+import TabPanel from 'views/home/components/TabPanel';
+import { DelegateTab } from 'views/home/staketab/components';
+import UndelegateTab from 'views/home/staketab/components/UndelegateTab';
 
 export default function MainPage() {
-  const theme = useTheme();
   const [tabValue, setTabValue] = useState(0);
+  const theme = useTheme();
   const handleTabChange = (event: React.SyntheticEvent, newValue: number) => {
     setTabValue(newValue);
   };
+  const { address: userAddress } = useAccount();
+  const { validator, isLoading } = useValidator(VALIDATOR_NUMBER);
 
-  const { balances, isLoading } = useBalanceData();
+  const { delegatorData } = useDelegator(VALIDATOR_NUMBER, userAddress);
+  const { data: userBalance } = useBalance({
+    address: userAddress as `0x${string}`,
+    chainId: MONAD_CHAIN_ID
+  });
+
+  console.log('delegatorData');
+  console.log(delegatorData);
 
   if (isLoading) {
     return (
@@ -27,16 +36,19 @@ export default function MainPage() {
       </Box>
     );
   }
-  console.log('balances');
-  console.log(balances);
+  console.log('validator');
+  console.log(validator);
 
   return (
     <Box sx={{ padding: '16px 0px' }}>
+      <h1>Monad Staking</h1>
+      <h3>Stake your MON with cp0x (cp0x_by_STAKRspace)</h3>
+
       <Paper sx={{ padding: 0, marginBottom: 3 }}>
         <Grid container spacing={12.5}>
           <Grid size={{ xs: 12, md: 7 }}>
             <Grid size={{ xs: 12 }}>
-              <SummarySection balances={balances} />
+              <SummarySection validator={validator} delegator={delegatorData} userBalance={userBalance} />
             </Grid>
           </Grid>
 
@@ -58,17 +70,22 @@ export default function MainPage() {
                   }
                 }}
               >
-                <Tab label="Staking" id="market-tab-0" aria-controls="market-tabpanel-0" sx={{ height: '100%', flex: 1 }} />
-                <Tab label="Locking" id="market-tab-1" aria-controls="market-tabpanel-2" sx={{ height: '100%', flex: 1 }} />
+                <Tab label="Delegate" id="market-tab-0" aria-controls="market-tabpanel-0" sx={{ height: '100%', flex: 1 }} />
+                <Tab label="Undelegate" id="market-tab-1" aria-controls="market-tabpanel-1" sx={{ height: '100%', flex: 1 }} />
+                {/*<Tab label="Claim Reward" id="market-tab-3" aria-controls="market-tabpanel-3" sx={{ height: '100%', flex: 1 }} />*/}
               </Tabs>
             </Box>
-
             <TabPanel value={tabValue} index={0} sx={{ bgcolor: theme.palette.background.paper }}>
-              <StakeActionForms balances={balances} />{' '}
+              <DelegateTab userBalance={userBalance} />
             </TabPanel>
+
             <TabPanel value={tabValue} index={1} sx={{ bgcolor: theme.palette.background.paper }}>
-              <LockActionForms balances={balances} />{' '}
+              <UndelegateTab delegatorData={delegatorData} />
             </TabPanel>
+
+            {/*<TabPanel value={tabValue} index={2} sx={{ bgcolor: theme.palette.background.paper }}>*/}
+            {/*  <WithdrawTab balances={props.balances} />*/}
+            {/*</TabPanel>*/}
           </Grid>
         </Grid>
       </Paper>

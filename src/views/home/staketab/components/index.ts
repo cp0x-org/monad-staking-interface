@@ -1,4 +1,4 @@
 export { default as TabPanel } from '../../components/TabPanel';
-export { default as StakeTab } from './StakeTab';
-export { default as UnstakeTab } from './UnstakeTab';
-export { default as WithdrawTab } from './WithdrawTab';
+export { default as DelegateTab } from './DelegateTab';
+export { default as UnstakeTab } from './UndelegateTab';
+export { default as WithdrawTab } from './ClaimTab';

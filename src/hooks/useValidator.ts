@@ -2,7 +2,22 @@ import { useReadContract } from 'wagmi';
 import { stakingConfig } from '@/appconfig/abi/staking';
 import { useConfigChainId } from 'hooks/useConfigChainId';
 
-export type ValidatorData = {
+export type ValidatorResponseTuple = [
+  string, // authAddress
+  bigint, // flags
+  bigint, // stake
+  bigint, // accRewardPerToken
+  bigint, // commission
+  bigint, // unclaimedRewards
+  bigint, // consensusStake
+  bigint, // consensusCommission
+  bigint, // snapshotStake
+  bigint, // snapshotCommission
+  string, // secpPubkey
+  string // blsPubkey
+];
+
+export interface ValidatorData {
   authAddress: string;
   flags: bigint;
   stake: bigint;
@@ -13,9 +28,9 @@ export type ValidatorData = {
   consensusCommission: bigint;
   snapshotStake: bigint;
   snapshotCommission: bigint;
-  secpPubkey: string; // bytes as hex string
-  blsPubkey: string; // bytes as hex string
-};
+  secpPubkey: string;
+  blsPubkey: string;
+}
 
 export const useValidator = (
   validatorId: bigint | number | undefined
@@ -31,7 +46,6 @@ export const useValidator = (
     abi: stakingConfig.abi,
     address: chainConfig.contracts.StakingContract as `0x${string}`,
     functionName: 'getValidator',
-    // ensure bigint arg; wagmi/viem expects bigint for uint64
     args: validatorId !== undefined ? [BigInt(validatorId)] : undefined,
     query: {
       enabled: validatorId !== undefined
@@ -39,6 +53,7 @@ export const useValidator = (
   });
 
   let validator: ValidatorData | null = null;
+
   if (data) {
     const [
       authAddress,
@@ -53,20 +68,7 @@ export const useValidator = (
       snapshotCommission,
       secpPubkey,
       blsPubkey
-    ] = data as unknown as [
-      string,
-      bigint,
-      bigint,
-      bigint,
-      bigint,
-      bigint,
-      bigint,
-      bigint,
-      bigint,
-      bigint,
-      string,
-      string
-    ];
+    ] = data as ValidatorResponseTuple;
 
     validator = {
       authAddress,

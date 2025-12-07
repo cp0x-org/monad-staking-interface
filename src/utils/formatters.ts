@@ -41,7 +41,7 @@ export const shortenAddress = (address: string): string => {
   if (!address) return '';
   return `${address.substring(0, 6)}...${address.substring(address.length - 4)}`;
 };
-export const formatShortUSDS = (value: string | number) => {
+export const formatShortCurrency = (value: string | number) => {
   const num = Number(value);
 
   // For values under 1000, display normally
