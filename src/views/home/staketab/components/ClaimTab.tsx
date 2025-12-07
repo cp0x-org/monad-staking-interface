@@ -1,38 +1,18 @@
 import Box from '@mui/material/Box';
 import { Typography } from '@mui/material';
 import Button from '@mui/material/Button';
-import React, { useState, useCallback } from 'react';
-import { formatEther } from 'viem';
+import React, { useState } from 'react';
 import { useTheme } from '@mui/material/styles';
-import { CustomInput } from 'components/CustomInput';
-import { formatAssetOutput } from 'utils/formatters';
-import { GetBalanceData } from '@wagmi/core/query';
+import { DelegatorData } from 'hooks/useDelegator';
+import { formatEther } from 'viem';
 
 interface Props {
-  userBalance?: GetBalanceData | null;
+  delegatorData?: DelegatorData | null;
 }
 
 const DelegateTab = (props: Props) => {
   const theme = useTheme();
-  const userBalance = props.userBalance;
-
-  // const [addAmount, setAddAmount] = useState('');
-  const [inputAmount, setInputAmount] = useState('');
-  const [activePercentage, setActivePercentage] = useState<number | null>(null);
-
-  const handlePercentClick = useCallback(
-    (percent: number) => {
-      if (!userBalance) return;
-
-      const value = (parseFloat(formatEther(userBalance?.value || 0n)) * percent) / 100;
-      // setAddAmount(value.toFixed(4));
-      setInputAmount(value.toFixed(4));
-
-      // Set active percentage
-      setActivePercentage(percent);
-    },
-    [userBalance]
-  );
+  const delegatorData = props.delegatorData;
 
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, padding: 0 }}>
@@ -68,9 +48,9 @@ const DelegateTab = (props: Props) => {
             }}
           >
             <Typography variant="body2" color="text.main" fontWeight="bold">
-              Stake
+              Claim or Compound
             </Typography>
-            <Typography variant="body2">Stake Amount:</Typography>
+            <Typography variant="body2">Amount:</Typography>
           </Box>
           <Box
             sx={{
@@ -82,83 +62,7 @@ const DelegateTab = (props: Props) => {
             }}
           ></Box>
         </Box>
-        <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
-          <CustomInput
-            autoFocus
-            type="text"
-            value={inputAmount}
-            onChange={(e) => {
-              let val = formatAssetOutput(e.target.value);
-              // setAddAmount(val);
-              setInputAmount(val);
-              if (activePercentage !== null) setActivePercentage(null);
-            }}
-            placeholder="0"
-            inputProps={{ inputMode: 'decimal', pattern: '[0-9]*,?[0-9]*' }}
-            sx={{ flex: 1 }}
-          />
-        </Box>
-
-        <Box
-          sx={{
-            display: 'flex',
-            gap: 1,
-            mb: 2
-          }}
-        >
-          <Button
-            variant="outlined"
-            size="small"
-            onClick={() => handlePercentClick(25)}
-            // disabled={isInputDisabled}
-            sx={{
-              flex: 1,
-              bgcolor: activePercentage === 25 ? theme.palette.secondary.main : 'transparent',
-              color: activePercentage === 25 ? theme.palette.background.paper : 'inherit'
-            }}
-          >
-            25%
-          </Button>
-          <Button
-            variant="outlined"
-            size="small"
-            onClick={() => handlePercentClick(50)}
-            // disabled={isInputDisabled}
-            sx={{
-              flex: 1,
-              bgcolor: activePercentage === 50 ? theme.palette.secondary.main : 'transparent',
-              color: activePercentage === 50 ? theme.palette.background.paper : 'inherit'
-            }}
-          >
-            50%
-          </Button>
-          <Button
-            variant="outlined"
-            size="small"
-            onClick={() => handlePercentClick(75)}
-            // disabled={isInputDisabled}
-            sx={{
-              flex: 1,
-              bgcolor: activePercentage === 75 ? theme.palette.secondary.main : 'transparent',
-              color: activePercentage === 75 ? theme.palette.background.paper : 'inherit'
-            }}
-          >
-            75%
-          </Button>
-          <Button
-            variant="outlined"
-            size="small"
-            onClick={() => handlePercentClick(100)}
-            // disabled={isInputDisabled}
-            sx={{
-              flex: 1,
-              bgcolor: activePercentage === 100 ? theme.palette.secondary.main : 'transparent',
-              color: activePercentage === 100 ? theme.palette.background.paper : 'inherit'
-            }}
-          >
-            Max
-          </Button>
-        </Box>
+        <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}></Box>
       </Box>
 
       <Box
@@ -183,7 +87,7 @@ const DelegateTab = (props: Props) => {
           }}
         >
           <Typography variant="h4" fontWeight="normal">
-            Balance: {userBalance?.formatted}
+            Balance: {parseFloat(formatEther(delegatorData?.unclaimedRewards || 0n)).toFixed(4)} MON
           </Typography>
         </Box>
         <Button
@@ -193,7 +97,7 @@ const DelegateTab = (props: Props) => {
           // onClick={handleAddCollateral}
           // disabled={isButtonDisabled()}
           sx={{
-            height: '58px',
+            height: '40px',
             width: '100%',
             marginTop: '20px',
             fontFamily: 'Roboto, Arial, sans-serif',
@@ -201,7 +105,24 @@ const DelegateTab = (props: Props) => {
             fontWeight: 700
           }}
         >
-          Delegate
+          Claim
+        </Button>
+        <Button
+          title="Stake"
+          variant="contained"
+          color="primary"
+          // onClick={handleAddCollateral}
+          // disabled={isButtonDisabled()}
+          sx={{
+            height: '40px',
+            width: '100%',
+            marginTop: '20px',
+            fontFamily: 'Roboto, Arial, sans-serif',
+            fontSize: '18px',
+            fontWeight: 700
+          }}
+        >
+          Compound
         </Button>
       </Box>
     </Box>

@@ -1,12 +1,16 @@
 import Box from '@mui/material/Box';
 import { Typography, Paper, Stack, useTheme, Card } from '@mui/material';
 import Grid from '@mui/material/Grid';
-import React from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { ValidatorData } from 'hooks/useValidator';
 import { DelegatorData } from 'hooks/useDelegator';
 import { formatEther } from 'viem';
 import { formatShortCurrency } from 'utils/formatters';
 import { GetBalanceData } from '@wagmi/core/query';
+import { useAccount, usePublicClient } from 'wagmi';
+import { stakingConfig } from '@/appconfig/abi/staking';
+import { useConfigChainId } from 'hooks/useConfigChainId';
+import { VALIDATOR_NUMBER } from '@/appconfig';
 interface Props {
   validator?: ValidatorData | null;
   delegator?: DelegatorData | null;
@@ -17,6 +21,55 @@ export default function SummarySection(props: Props) {
   const validator = props.validator;
   const delegator = props.delegator;
   const userBalance = props.userBalance;
+  const { address } = useAccount();
+  const publicClient = usePublicClient();
+  const { config: chainConfig } = useConfigChainId();
+
+  const [withdrawals, setWithdrawals] = useState<{ id: number; amount: bigint; epoch: bigint }[]>([]);
+  const [isLoadingWithdrawals, setIsLoadingWithdrawals] = useState(false);
+
+  const loadWithdrawals = useCallback(async () => {
+    if (!publicClient || !address) {
+      setWithdrawals([]);
+      return;
+    }
+    setIsLoadingWithdrawals(true);
+    try {
+      const items: { id: number; amount: bigint; epoch: bigint }[] = [];
+      let id = 0;
+      while (id <= 255) {
+        try {
+          const res = (await publicClient.readContract({
+            abi: stakingConfig.abi,
+            address: chainConfig.contracts.StakingContract as `0x${string}`,
+            functionName: 'getWithdrawalRequest',
+            args: [BigInt(VALIDATOR_NUMBER), address as `0x${string}`, id]
+          })) as readonly [bigint, bigint, bigint];
+          const amount = res?.[0] ?? 0n;
+          const epoch = res?.[2] ?? 0n;
+          if (amount > 0n) {
+            items.push({ id, amount, epoch });
+          } else {
+            break;
+          }
+        } catch (e) {
+          // ignore read errors for specific ids
+          console.warn('getWithdrawalRequest read failed for id', id, e);
+        }
+        id += 1;
+      }
+      setWithdrawals(items);
+    } catch (e) {
+      console.error('Failed to load withdrawals', e);
+      setWithdrawals([]);
+    } finally {
+      setIsLoadingWithdrawals(false);
+    }
+  }, [publicClient, address, chainConfig.contracts.StakingContract]);
+
+  useEffect(() => {
+    void loadWithdrawals();
+  }, [loadWithdrawals, delegator?.stake]);
 
   console.log('DELEGATOR');
   console.log(delegator);
@@ -149,6 +202,48 @@ export default function SummarySection(props: Props) {
             </Card>
           </Grid>
         )}
+
+        {/* Withdrawal Queue */}
+        <Grid size={{ xs: 12 }}>
+          <Card
+            sx={{
+              ...theme.applyStyles('dark', {
+                bgcolor: 'background.default',
+                border: 'none',
+                borderRadius: '12px',
+                padding: '20px'
+              })
+            }}
+          >
+            <Stack spacing={'20px'} sx={{ padding: 0 }}>
+              <Typography variant="h5" sx={{ fontWeight: 400, height: '24px', marginBottom: '8px' }}>
+                Withdrawal Queue
+              </Typography>
+              {isLoadingWithdrawals ? (
+                <Typography variant="body1" sx={{ color: theme.palette.grey[500] }}>
+                  Loading...
+                </Typography>
+              ) : withdrawals.length === 0 ? (
+                <Typography variant="body1" sx={{ color: theme.palette.grey[500] }}>
+                  Нет активных заявок на вывод
+                </Typography>
+              ) : (
+                <Stack spacing={1}>
+                  {withdrawals.map((w) => (
+                    <Box key={w.id} sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                      <Typography variant="body1" sx={{ color: theme.palette.text.primary }}>
+                        #{w.id}
+                      </Typography>
+                      <Typography variant="body1" sx={{ color: theme.palette.grey[500] }}>
+                        {formatShortCurrency(parseFloat(formatEther(w.amount)).toFixed(4))} MON
+                      </Typography>
+                    </Box>
+                  ))}
+                </Stack>
+              )}
+            </Stack>
+          </Card>
+        </Grid>
       </Grid>
     </Paper>
   );

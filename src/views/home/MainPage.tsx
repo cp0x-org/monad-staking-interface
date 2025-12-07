@@ -10,6 +10,7 @@ import { useDelegator } from 'hooks/useDelegator';
 import TabPanel from 'views/home/components/TabPanel';
 import { DelegateTab } from 'views/home/staketab/components';
 import UndelegateTab from 'views/home/staketab/components/UndelegateTab';
+import ClaimTab from 'views/home/staketab/components/ClaimTab';
 
 export default function MainPage() {
   const [tabValue, setTabValue] = useState(0);
@@ -72,7 +73,7 @@ export default function MainPage() {
               >
                 <Tab label="Delegate" id="market-tab-0" aria-controls="market-tabpanel-0" sx={{ height: '100%', flex: 1 }} />
                 <Tab label="Undelegate" id="market-tab-1" aria-controls="market-tabpanel-1" sx={{ height: '100%', flex: 1 }} />
-                {/*<Tab label="Claim Reward" id="market-tab-3" aria-controls="market-tabpanel-3" sx={{ height: '100%', flex: 1 }} />*/}
+                <Tab label="Claim" id="market-tab-3" aria-controls="market-tabpanel-3" sx={{ height: '100%', flex: 1 }} />
               </Tabs>
             </Box>
             <TabPanel value={tabValue} index={0} sx={{ bgcolor: theme.palette.background.paper }}>
@@ -83,9 +84,9 @@ export default function MainPage() {
               <UndelegateTab delegatorData={delegatorData} />
             </TabPanel>
 
-            {/*<TabPanel value={tabValue} index={2} sx={{ bgcolor: theme.palette.background.paper }}>*/}
-            {/*  <WithdrawTab balances={props.balances} />*/}
-            {/*</TabPanel>*/}
+            <TabPanel value={tabValue} index={2} sx={{ bgcolor: theme.palette.background.paper }}>
+              <ClaimTab delegatorData={delegatorData} />
+            </TabPanel>
           </Grid>
         </Grid>
       </Paper>
