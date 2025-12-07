@@ -169,7 +169,7 @@ export default function SummarySection(props: Props) {
                 </Typography>
                 <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
                   <Typography variant="h3" sx={{ color: theme.palette.grey[500] }}>
-                    {userBalance.formatted} (MON)
+                    {parseFloat(userBalance.formatted).toFixed(4)} (MON)
                   </Typography>
                 </Box>
               </Stack>
