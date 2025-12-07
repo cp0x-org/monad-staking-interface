@@ -47,10 +47,12 @@ const DelegateTab = (props: Props) => {
               width: '100%'
             }}
           >
-            <Typography variant="body2" color="text.main" fontWeight="bold">
+            <Typography variant="h3" color="text.main" fontWeight="bold">
               Claim or Compound
             </Typography>
-            <Typography variant="body2">Amount:</Typography>
+            <Typography variant="h4" fontWeight="normal">
+              Balance: {parseFloat(formatEther(delegatorData?.unclaimedRewards || 0n)).toFixed(4)} MON
+            </Typography>
           </Box>
           <Box
             sx={{
@@ -77,19 +79,6 @@ const DelegateTab = (props: Props) => {
           mt: '-25px'
         }}
       >
-        <Box
-          sx={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            width: '100%',
-            backgroundColor: theme.palette.background.paper,
-            margin: '10px 0'
-          }}
-        >
-          <Typography variant="h4" fontWeight="normal">
-            Balance: {parseFloat(formatEther(delegatorData?.unclaimedRewards || 0n)).toFixed(4)} MON
-          </Typography>
-        </Box>
         <Button
           title="Stake"
           variant="contained"
