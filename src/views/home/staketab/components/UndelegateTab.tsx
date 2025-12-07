@@ -176,7 +176,7 @@ const DelegateTab = (props: Props) => {
         <Box
           sx={{
             display: 'flex',
-            justifyContent: 'space-between',
+            flexDirection: 'column',
             width: '100%',
             backgroundColor: theme.palette.background.paper,
             margin: '10px 0'
@@ -185,6 +185,13 @@ const DelegateTab = (props: Props) => {
           <Typography variant="h4" fontWeight="normal">
             Balance: {parseFloat(formatEther(delegatorData?.stake || 0n)).toFixed(4)} MON
           </Typography>
+
+          {delegatorData?.deltaStake && (
+            <Typography variant="h4" fontWeight="normal">
+              <br />
+              Delta Stake: {parseFloat(formatEther(delegatorData?.deltaStake || 0n)).toFixed(4)} MON
+            </Typography>
+          )}
         </Box>
         <Button
           title="Undelegate"

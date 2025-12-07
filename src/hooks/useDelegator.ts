@@ -33,16 +33,13 @@ export const useDelegator = (
 } => {
   const { config: chainConfig } = useConfigChainId();
 
-  const enabled =
-    validatorId !== undefined && !!delegator && (delegator as string).startsWith('0x');
+  const enabled = validatorId !== undefined && !!delegator && (delegator as string).startsWith('0x');
 
   const { data, isLoading, error, refetch } = useReadContract({
     abi: stakingConfig.abi,
     address: chainConfig.contracts.StakingContract as `0x${string}`,
     functionName: 'getDelegator',
-    args: enabled
-      ? [BigInt(validatorId as number | bigint), delegator as `0x${string}`]
-      : undefined,
+    args: enabled ? [BigInt(validatorId as number | bigint), delegator as `0x${string}`] : undefined,
     query: {
       enabled
     }
@@ -51,15 +48,8 @@ export const useDelegator = (
   let delegatorData: DelegatorData | null = null;
 
   if (data) {
-    const [
-      stake,
-      accRewardPerToken,
-      unclaimedRewards,
-      deltaStake,
-      nextDeltaStake,
-      deltaEpoch,
-      nextDeltaEpoch
-    ] = data as unknown as DelegatorResponseTuple;
+    const [stake, accRewardPerToken, unclaimedRewards, deltaStake, nextDeltaStake, deltaEpoch, nextDeltaEpoch] =
+      data as unknown as DelegatorResponseTuple;
 
     delegatorData = {
       stake,
