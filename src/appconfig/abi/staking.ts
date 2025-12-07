@@ -1,9 +1,40 @@
 export const stakingConfig = {
   abi: [
-    {"type":"function","name":"addValidator","inputs":[{"name":"payload","type":"bytes","internalType":"bytes"},{"name":"signedSecpMessage","type":"bytes","internalType":"bytes"},{"name":"signedBlsMessage","type":"bytes","internalType":"bytes"}],"outputs":[{"name":"validatorId","type":"uint64","internalType":"uint64"}],"stateMutability":"payable"},
-    {"type":"function","name":"changeCommission","inputs":[{"name":"validatorId","type":"uint64","internalType":"uint64"},{"name":"commission","type":"uint256","internalType":"uint256"}],"outputs":[{"name":"success","type":"bool","internalType":"bool"}],"stateMutability":"nonpayable"},
-    {"type":"function","name":"claimRewards","inputs":[{"name":"validatorId","type":"uint64","internalType":"uint64"}],"outputs":[{"name":"success","type":"bool","internalType":"bool"}],"stateMutability":"nonpayable"},
-    {"type":"function","name":"compound","inputs":[{"name":"validatorId","type":"uint64","internalType":"uint64"}],"outputs":[{"name":"success","type":"bool","internalType":"bool"}],"stateMutability":"nonpayable"},
+    {
+      type: 'function',
+      name: 'addValidator',
+      inputs: [
+        { name: 'payload', type: 'bytes', internalType: 'bytes' },
+        { name: 'signedSecpMessage', type: 'bytes', internalType: 'bytes' },
+        { name: 'signedBlsMessage', type: 'bytes', internalType: 'bytes' }
+      ],
+      outputs: [{ name: 'validatorId', type: 'uint64', internalType: 'uint64' }],
+      stateMutability: 'payable'
+    },
+    {
+      type: 'function',
+      name: 'changeCommission',
+      inputs: [
+        { name: 'validatorId', type: 'uint64', internalType: 'uint64' },
+        { name: 'commission', type: 'uint256', internalType: 'uint256' }
+      ],
+      outputs: [{ name: 'success', type: 'bool', internalType: 'bool' }],
+      stateMutability: 'nonpayable'
+    },
+    {
+      type: 'function',
+      name: 'claimRewards',
+      inputs: [{ name: 'validatorId', type: 'uint64', internalType: 'uint64' }],
+      outputs: [{ name: 'success', type: 'bool', internalType: 'bool' }],
+      stateMutability: 'nonpayable'
+    },
+    {
+      type: 'function',
+      name: 'compound',
+      inputs: [{ name: 'validatorId', type: 'uint64', internalType: 'uint64' }],
+      outputs: [{ name: 'success', type: 'bool', internalType: 'bool' }],
+      stateMutability: 'nonpayable'
+    },
     {"type":"function","name":"delegate","inputs":[{"name":"validatorId","type":"uint64","internalType":"uint64"}],"outputs":[{"name":"success","type":"bool","internalType":"bool"}],"stateMutability":"payable"},
     {"type":"function","name":"externalReward","inputs":[{"name":"validatorId","type":"uint64","internalType":"uint64"}],"outputs":[{"name":"success","type":"bool","internalType":"bool"}],"stateMutability":"nonpayable"},
     {"type":"function","name":"getConsensusValidatorSet","inputs":[{"name":"startIndex","type":"uint32","internalType":"uint32"}],"outputs":[{"name":"isDone","type":"bool","internalType":"bool"},{"name":"nextIndex","type":"uint32","internalType":"uint32"},{"name":"valIds","type":"uint64[]","internalType":"uint64[]"}],"stateMutability":"nonpayable"},
@@ -16,7 +47,21 @@ export const stakingConfig = {
     {"type":"function","name":"getExecutionValidatorSet","inputs":[{"name":"startIndex","type":"uint32","internalType":"uint32"}],"outputs":[{"name":"isDone","type":"bool","internalType":"bool"},{"name":"nextIndex","type":"uint32","internalType":"uint32"},{"name":"valIds","type":"uint64[]","internalType":"uint64[]"}],"stateMutability":"nonpayable"},
     {"type":"function","name":"getSnapshotValidatorSet","inputs":[{"name":"startIndex","type":"uint32","internalType":"uint32"}],"outputs":[{"name":"isDone","type":"bool","internalType":"bool"},{"name":"nextIndex","type":"uint32","internalType":"uint32"},{"name":"valIds","type":"uint64[]","internalType":"uint64[]"}],"stateMutability":"nonpayable"},
     {"type":"function","name":"getValidator","inputs":[{"name":"validatorId","type":"uint64","internalType":"uint64"}],"outputs":[{"name":"authAddress","type":"address","internalType":"address"},{"name":"flags","type":"uint64","internalType":"uint64"},{"name":"stake","type":"uint256","internalType":"uint256"},{"name":"accRewardPerToken","type":"uint256","internalType":"uint256"},{"name":"commission","type":"uint256","internalType":"uint256"},{"name":"unclaimedRewards","type":"uint256","internalType":"uint256"},{"name":"consensusStake","type":"uint256","internalType":"uint256"},{"name":"consensusCommission","type":"uint256","internalType":"uint256"},{"name":"snapshotStake","type":"uint256","internalType":"uint256"},{"name":"snapshotCommission","type":"uint256","internalType":"uint256"},{"name":"secpPubkey","type":"bytes","internalType":"bytes"},{"name":"blsPubkey","type":"bytes","internalType":"bytes"}],"stateMutability":"view"},
-    {"type":"function","name":"getWithdrawalRequest","inputs":[{"name":"validatorId","type":"uint64","internalType":"uint64"},{"name":"delegator","type":"address","internalType":"address"},{"name":"withdrawId","type":"uint8","internalType":"uint8"}],"outputs":[{"name":"withdrawalAmount","type":"uint256","internalType":"uint256"},{"name":"accRewardPerToken","type":"uint256","internalType":"uint256"},{"name":"withdrawEpoch","type":"uint64","internalType":"uint64"}],"stateMutability":"nonpayable"},
+    {
+      type: 'function',
+      name: 'getWithdrawalRequest',
+      inputs: [
+        { name: 'validatorId', type: 'uint64', internalType: 'uint64' },
+        { name: 'delegator', type: 'address', internalType: 'address' },
+        { name: 'withdrawId', type: 'uint8', internalType: 'uint8' }
+      ],
+      outputs: [
+        { name: 'withdrawalAmount', type: 'uint256', internalType: 'uint256' },
+        { name: 'accRewardPerToken', type: 'uint256', internalType: 'uint256' },
+        { name: 'withdrawEpoch', type: 'uint64', internalType: 'uint64' }
+      ],
+      stateMutability: 'view'
+    },
     {"type":"function","name":"syscallOnEpochChange","inputs":[{"name":"epoch","type":"uint64","internalType":"uint64"}],"outputs":[],"stateMutability":"nonpayable"},
     {"type":"function","name":"syscallReward","inputs":[{"name":"blockAuthor","type":"address","internalType":"address"}],"outputs":[],"stateMutability":"nonpayable"},
     {"type":"function","name":"syscallSnapshot","inputs":[],"outputs":[],"stateMutability":"nonpayable"},

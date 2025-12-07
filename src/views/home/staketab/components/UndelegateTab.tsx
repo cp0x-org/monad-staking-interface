@@ -1,12 +1,17 @@
 import Box from '@mui/material/Box';
 import { Typography } from '@mui/material';
 import Button from '@mui/material/Button';
-import React, { useState, useCallback } from 'react';
-import { formatEther } from 'viem';
+import React, { useState, useCallback, useMemo } from 'react';
+import { formatEther, parseEther } from 'viem';
 import { useTheme } from '@mui/material/styles';
 import { CustomInput } from 'components/CustomInput';
 import { formatAssetOutput } from 'utils/formatters';
 import { DelegatorData } from 'hooks/useDelegator';
+import { useAccount, usePublicClient, useWriteContract } from 'wagmi';
+import { stakingConfig } from '@/appconfig/abi/staking';
+import { useConfigChainId } from 'hooks/useConfigChainId';
+import { VALIDATOR_NUMBER } from '@/appconfig';
+import { grey } from '@mui/material/colors';
 
 interface Props {
   delegatorData?: DelegatorData | null;
@@ -15,6 +20,10 @@ interface Props {
 const DelegateTab = (props: Props) => {
   const theme = useTheme();
   const delegatorData = props.delegatorData;
+  const { address } = useAccount();
+  const publicClient = usePublicClient();
+  const { config: chainConfig } = useConfigChainId();
+  const { writeContract, isPending } = useWriteContract();
 
   // const [addAmount, setAddAmount] = useState('');
   const [inputAmount, setInputAmount] = useState('');
@@ -33,6 +42,58 @@ const DelegateTab = (props: Props) => {
     },
     [delegatorData]
   );
+
+  const canSubmit = useMemo(() => {
+    try {
+      if (!inputAmount || Number(inputAmount) <= 0) return false;
+      const wei = parseEther(inputAmount as `${number}`);
+      const max = delegatorData?.stake || 0n;
+      return wei > 0n && wei <= max;
+    } catch (err) {
+      console.log(err);
+      return false;
+    }
+  }, [inputAmount, delegatorData?.stake]);
+
+  const findFreeWithdrawId = useCallback(async (): Promise<number> => {
+    if (!publicClient || !address) throw new Error('No client or address');
+    let id = 0;
+    // uint8 range guard
+    while (id <= 255) {
+      try {
+        const resWithAmount = (await publicClient.readContract({
+          abi: stakingConfig.abi,
+          address: chainConfig.contracts.StakingContract as `0x${string}`,
+          functionName: 'getWithdrawalRequest',
+          args: [BigInt(VALIDATOR_NUMBER), address as `0x${string}`, id]
+        })) as readonly [bigint, bigint, bigint];
+
+        const withdrawalAmount = resWithAmount?.[0] ?? 0n;
+        if (withdrawalAmount === 0n) return id;
+      } catch (e) {
+        // If read reverts, skip to next id
+        console.warn('getWithdrawalRequest read failed for id', id, e);
+      }
+      id += 1;
+    }
+    throw new Error('No free withdrawId found');
+  }, [publicClient, address, chainConfig.contracts.StakingContract]);
+
+  const handleUndelegate = useCallback(async () => {
+    if (!canSubmit) return;
+    try {
+      const amount = parseEther(inputAmount as `${number}`);
+      const withdrawId = await findFreeWithdrawId();
+      writeContract({
+        abi: stakingConfig.abi,
+        address: chainConfig.contracts.StakingContract as `0x${string}`,
+        functionName: 'undelegate',
+        args: [BigInt(VALIDATOR_NUMBER), amount, withdrawId]
+      });
+    } catch (e) {
+      console.error('Undelegate tx failed', e);
+    }
+  }, [canSubmit, inputAmount, findFreeWithdrawId, writeContract, chainConfig.contracts.StakingContract]);
 
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, padding: 0 }}>
@@ -187,18 +248,22 @@ const DelegateTab = (props: Props) => {
           </Typography>
 
           {delegatorData?.deltaStake && (
-            <Typography variant="h4" fontWeight="normal">
-              <br />
-              Delta Stake: {parseFloat(formatEther(delegatorData?.deltaStake || 0n)).toFixed(4)} MON
-            </Typography>
+            <>
+              <Typography variant="h4" fontWeight="normal">
+                Delta Stake: {parseFloat(formatEther(delegatorData?.deltaStake || 0n)).toFixed(4)} MON
+              </Typography>
+              <Typography variant="body2" fontWeight="normal" color={grey[500] as 'text.secondary'}>
+                (will be available in next epoch)
+              </Typography>
+            </>
           )}
         </Box>
         <Button
           title="Undelegate"
           variant="contained"
           color="primary"
-          // onClick={handleAddCollateral}
-          // disabled={isButtonDisabled()}
+          onClick={handleUndelegate}
+          disabled={!canSubmit || isPending}
           sx={{
             height: '58px',
             width: '100%',
