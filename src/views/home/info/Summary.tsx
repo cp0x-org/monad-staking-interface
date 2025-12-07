@@ -1,7 +1,7 @@
 import Box from '@mui/material/Box';
 import { Typography, Paper, Stack, useTheme, Card } from '@mui/material';
 import Grid from '@mui/material/Grid';
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { ValidatorData } from 'hooks/useValidator';
 import { DelegatorData } from 'hooks/useDelegator';
 import { formatEther } from 'viem';

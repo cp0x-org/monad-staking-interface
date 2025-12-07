@@ -1,10 +1,14 @@
 import Box from '@mui/material/Box';
 import { Typography } from '@mui/material';
 import Button from '@mui/material/Button';
-import React, { useState } from 'react';
+import React from 'react';
 import { useTheme } from '@mui/material/styles';
 import { DelegatorData } from 'hooks/useDelegator';
 import { formatEther } from 'viem';
+import { useWriteContract } from 'wagmi';
+import { stakingConfig } from '@/appconfig/abi/staking';
+import { useConfigChainId } from 'hooks/useConfigChainId';
+import { VALIDATOR_NUMBER } from '@/appconfig';
 
 interface Props {
   delegatorData?: DelegatorData | null;
@@ -13,6 +17,36 @@ interface Props {
 const DelegateTab = (props: Props) => {
   const theme = useTheme();
   const delegatorData = props.delegatorData;
+  const { writeContract, isPending } = useWriteContract();
+  const { config: chainConfig } = useConfigChainId();
+  const balance = parseFloat(formatEther(delegatorData?.unclaimedRewards || 0n)).toFixed(4);
+  const hasRewards = (delegatorData?.unclaimedRewards || 0n) > 0n;
+
+  const handleClaim = () => {
+    try {
+      writeContract({
+        abi: stakingConfig.abi,
+        address: chainConfig.contracts.StakingContract as `0x${string}`,
+        functionName: 'claimRewards',
+        args: [BigInt(VALIDATOR_NUMBER)]
+      });
+    } catch (e) {
+      console.error('Claim tx failed', e);
+    }
+  };
+
+  const handleCompound = () => {
+    try {
+      writeContract({
+        abi: stakingConfig.abi,
+        address: chainConfig.contracts.StakingContract as `0x${string}`,
+        functionName: 'compound',
+        args: [BigInt(VALIDATOR_NUMBER)]
+      });
+    } catch (e) {
+      console.error('Compound tx failed', e);
+    }
+  };
 
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, padding: 0 }}>
@@ -51,7 +85,7 @@ const DelegateTab = (props: Props) => {
               Claim or Compound
             </Typography>
             <Typography variant="h4" fontWeight="normal">
-              Balance: {parseFloat(formatEther(delegatorData?.unclaimedRewards || 0n)).toFixed(4)} MON
+              Balance: {balance} MON
             </Typography>
           </Box>
           <Box
@@ -83,8 +117,8 @@ const DelegateTab = (props: Props) => {
           title="Stake"
           variant="contained"
           color="primary"
-          // onClick={handleAddCollateral}
-          // disabled={isButtonDisabled()}
+          onClick={handleClaim}
+          disabled={!hasRewards || isPending}
           sx={{
             height: '40px',
             width: '100%',
@@ -94,14 +128,14 @@ const DelegateTab = (props: Props) => {
             fontWeight: 700
           }}
         >
-          Claim
+          {isPending ? 'Processing…' : 'Claim ' + balance + ' MON'}
         </Button>
         <Button
           title="Stake"
           variant="contained"
           color="primary"
-          // onClick={handleAddCollateral}
-          // disabled={isButtonDisabled()}
+          onClick={handleCompound}
+          disabled={!hasRewards || isPending}
           sx={{
             height: '40px',
             width: '100%',
@@ -111,7 +145,7 @@ const DelegateTab = (props: Props) => {
             fontWeight: 700
           }}
         >
-          Compound
+          {isPending ? 'Processing…' : 'Compound ' + balance + ' MON'}
         </Button>
       </Box>
     </Box>
