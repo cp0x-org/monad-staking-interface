@@ -1,0 +1,10 @@
+# Monad Staking Interface by cp0x
+
+> Monad Staking Interface is an open-source frontend run by cp0x as part of its Permissionless Interfaces project. cp0x does not block access to the interface by country. The interface loads no analytics or tracking scripts.
+
+## Links
+
+- [App](https://monad-staking.cp0x.com/): the live site
+- [Source code](https://github.com/cp0x-org/monad-staking-interface): open-source repository
+- [Permissionless Interfaces](https://pi.cp0x.com): the cp0x interface directory
+- [cp0x](https://cp0x.com): the community behind the site
