@@ -86,12 +86,14 @@ export const formatLLTV = (lltv: string): number | null => {
   }
 };
 
+// The amount field keeps what the staking tabs can parse (parseEther): digits and one decimal point. A comma typed as the
+// decimal separator becomes a point; when both appear (1,234.5 or 1.234,5), the last one is the decimal point and the
+// others are dropped.
 export const formatAssetOutput = (val: string): string => {
-  val = val.replace(/\./g, ',');
-  val = val.replace(/[^0-9,]/g, '');
-  val = val.replace(/,(?=.*,)/g, '');
-
-  return val;
+  val = val.replace(/[^0-9.,]/g, '').replace(/,/g, '.');
+  const point = val.lastIndexOf('.');
+  if (point < 0) return val;
+  return val.slice(0, point).replace(/\./g, '') + '.' + val.slice(point + 1);
 };
 
 export const normalizePointAmount = (val: string) => val.replace(',', '.');

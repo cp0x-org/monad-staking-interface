@@ -155,7 +155,7 @@ const DelegateTab = (props: Props) => {
               if (activePercentage !== null) setActivePercentage(null);
             }}
             placeholder="0"
-            inputProps={{ inputMode: 'decimal', pattern: '[0-9]*,?[0-9]*' }}
+            inputProps={{ inputMode: 'decimal', pattern: '[0-9]*\\.?[0-9]*' }}
             sx={{ flex: 1 }}
           />
         </Box>
