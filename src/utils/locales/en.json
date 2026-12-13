@@ -195,5 +195,18 @@
   "message": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiatnulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollitanim id est laborum.",
   "account-settings": "Account settings",
   "logout": "Logout",
-  "more-items": "More Items"
+  "more-items": "More Items",
+  "nav.home": "Home",
+  "nav.permissionlessInterfaces": "Permissionless Interfaces",
+  "nav.referrals": "cp0x Referrals",
+  "site.openMenu": "Open site menu",
+  "site.closeMenu": "Close site menu",
+  "site.linksLabel": "cp0x site links",
+  "common.copied": "Copied",
+  "common.addressCopyFailed": "Failed to copy address",
+  "common.copyLabelAddress": "Copy {label} address",
+  "footer.openSource": "Open source",
+  "footer.social.telegram.aria": "cp0x on Telegram",
+  "footer.social.x.aria": "cp0x on X (Twitter)",
+  "footer.social.github.aria": "cp0x on GitHub"
 }

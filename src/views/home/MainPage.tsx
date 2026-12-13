@@ -1,5 +1,5 @@
 import Box from '@mui/material/Box';
-import { CircularProgress, Paper, Tabs, Tab, useTheme } from '@mui/material';
+import { CircularProgress, Paper, Stack, Tab, Tabs, Typography } from '@mui/material';
 import Grid from '@mui/material/Grid';
 import React, { useState } from 'react';
 import SummarySection from 'views/home/info/Summary';
@@ -14,7 +14,6 @@ import ClaimTab from 'views/home/staketab/components/ClaimTab';
 
 export default function MainPage() {
   const [tabValue, setTabValue] = useState(0);
-  const theme = useTheme();
   const handleTabChange = (event: React.SyntheticEvent, newValue: number) => {
     setTabValue(newValue);
   };
@@ -41,55 +40,53 @@ export default function MainPage() {
   console.log(validator);
 
   return (
-    <Box sx={{ padding: '16px 0px' }}>
-      <h1>Monad Staking</h1>
-      <h3>Stake your MON with cp0x (cp0x_by_STAKRspace)</h3>
+    <Stack spacing={3}>
+      <Box>
+        <Typography variant="h1" sx={{ fontSize: 'clamp(28px, 5vw, var(--t-hero-size))' }}>
+          Monad Staking
+        </Typography>
+        <Typography color="text.secondary" sx={{ mt: 1 }}>
+          Stake your MON with cp0x (cp0x_by_STAKRspace)
+        </Typography>
+      </Box>
 
-      <Paper sx={{ padding: 0, marginBottom: 3 }}>
-        <Grid container spacing={12.5}>
-          <Grid size={{ xs: 12, md: 7 }}>
-            <Grid size={{ xs: 12 }}>
-              <SummarySection validator={validator} delegator={delegatorData} userBalance={userBalance} />
-            </Grid>
-          </Grid>
+      <Grid container spacing={3}>
+        <Grid size={{ xs: 12, md: 7 }}>
+          <SummarySection validator={validator} delegator={delegatorData} userBalance={userBalance} />
+        </Grid>
 
-          <Grid size={{ xs: 12, md: 5 }}>
-            <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
-              <Tabs
-                value={tabValue}
-                onChange={handleTabChange}
-                aria-label="tabs"
-                sx={{
-                  height: '58px',
-                  minHeight: '58px',
-                  borderColor: 'black',
-                  width: '100%',
-                  '& .MuiTabs-flexContainer': {
-                    border: 0,
-                    height: '100%',
-                    width: '100%'
-                  }
-                }}
-              >
-                <Tab label="Delegate" id="market-tab-0" aria-controls="market-tabpanel-0" sx={{ height: '100%', flex: 1 }} />
-                <Tab label="Undelegate" id="market-tab-1" aria-controls="market-tabpanel-1" sx={{ height: '100%', flex: 1 }} />
-                <Tab label="Claim" id="market-tab-3" aria-controls="market-tabpanel-3" sx={{ height: '100%', flex: 1 }} />
-              </Tabs>
-            </Box>
-            <TabPanel value={tabValue} index={0} sx={{ bgcolor: theme.palette.background.paper }}>
+        <Grid size={{ xs: 12, md: 5 }}>
+          <Paper elevation={0} sx={{ p: { xs: 1.5, sm: 2 } }}>
+            <Tabs
+              value={tabValue}
+              onChange={handleTabChange}
+              aria-label="Staking actions"
+              sx={{
+                bgcolor: 'var(--surface2)',
+                borderRadius: 'var(--r-control)',
+                p: 0.5,
+                mb: 2,
+                '& .MuiTab-root': { flex: 1, minWidth: 0, minHeight: 44, px: 1, textTransform: 'none' }
+              }}
+            >
+              <Tab label="Delegate" id="market-tab-0" aria-controls="market-tabpanel-0" />
+              <Tab label="Undelegate" id="market-tab-1" aria-controls="market-tabpanel-1" />
+              <Tab label="Claim" id="market-tab-2" aria-controls="market-tabpanel-2" />
+            </Tabs>
+            <TabPanel value={tabValue} index={0}>
               <DelegateTab userBalance={userBalance} />
             </TabPanel>
 
-            <TabPanel value={tabValue} index={1} sx={{ bgcolor: theme.palette.background.paper }}>
+            <TabPanel value={tabValue} index={1}>
               <UndelegateTab delegatorData={delegatorData} />
             </TabPanel>
 
-            <TabPanel value={tabValue} index={2} sx={{ bgcolor: theme.palette.background.paper }}>
+            <TabPanel value={tabValue} index={2}>
               <ClaimTab delegatorData={delegatorData} />
             </TabPanel>
-          </Grid>
+          </Paper>
         </Grid>
-      </Paper>
-    </Box>
+      </Grid>
+    </Stack>
   );
 }

@@ -49,38 +49,17 @@ const DelegateTab = (props: Props) => {
   };
 
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, padding: 0 }}>
+    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
       <Box
         sx={{
-          display: 'flex',
-          flexDirection: 'column',
-          gap: 1,
-          padding: '20px',
-          bgcolor: theme.palette.background.default,
-          borderBottomLeftRadius: '12px',
-          borderBottomRightRadius: '12px'
+          p: 2,
+          bgcolor: 'var(--surface3)',
+          color: theme.palette.text.primary,
+          borderRadius: 'var(--r-card)'
         }}
       >
-        <Box
-          sx={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            width: '100%',
-            height: '80px',
-            alignItems: 'center',
-            marginBottom: '20px',
-            marginTop: '15px'
-          }}
-        >
-          <Box
-            sx={{
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'space-between',
-              height: '100%',
-              width: '100%'
-            }}
-          >
+        <Box>
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1, overflowWrap: 'anywhere' }}>
             <Typography variant="h3" color="text.main" fontWeight="bold">
               Claim or Compound
             </Typography>
@@ -88,45 +67,19 @@ const DelegateTab = (props: Props) => {
               Balance: {balance} MON
             </Typography>
           </Box>
-          <Box
-            sx={{
-              paddingRight: '20px',
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'center',
-              alignItems: 'center'
-            }}
-          ></Box>
+          <Box sx={{ display: 'none' }}></Box>
         </Box>
-        <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}></Box>
+        <Box sx={{ display: 'none' }}></Box>
       </Box>
 
-      <Box
-        sx={{
-          width: '100%',
-          padding: '25px 20px',
-          border: '1px solid',
-          borderTop: 'none',
-          borderBottomLeftRadius: '12px',
-          borderBottomRightRadius: '12px',
-          borderColor: theme.palette.grey[800],
-          mt: '-25px'
-        }}
-      >
+      <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
         <Button
           title="Stake"
           variant="contained"
           color="primary"
           onClick={handleClaim}
           disabled={!hasRewards || isPending}
-          sx={{
-            height: '40px',
-            width: '100%',
-            marginTop: '20px',
-            fontFamily: 'Roboto, Arial, sans-serif',
-            fontSize: '18px',
-            fontWeight: 700
-          }}
+          sx={{ width: '100%', overflowWrap: 'anywhere' }}
         >
           {isPending ? 'Processing…' : 'Claim ' + balance + ' MON'}
         </Button>
@@ -136,14 +89,7 @@ const DelegateTab = (props: Props) => {
           color="primary"
           onClick={handleCompound}
           disabled={!hasRewards || isPending}
-          sx={{
-            height: '40px',
-            width: '100%',
-            marginTop: '20px',
-            fontFamily: 'Roboto, Arial, sans-serif',
-            fontSize: '18px',
-            fontWeight: 700
-          }}
+          sx={{ width: '100%', overflowWrap: 'anywhere' }}
         >
           {isPending ? 'Processing…' : 'Compound ' + balance + ' MON'}
         </Button>
