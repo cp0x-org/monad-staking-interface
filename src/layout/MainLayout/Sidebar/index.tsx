@@ -1,4 +1,5 @@
 import { memo, useMemo } from 'react';
+import { Link as RouterLink } from 'react-router-dom';
 
 // material-ui
 import { Theme } from '@mui/material/styles';
@@ -14,10 +15,11 @@ import PerfectScrollbar from 'react-perfect-scrollbar';
 // project imports
 import MenuCard from './MenuCard';
 import MenuList from '../MenuList';
-import LogoSection from '../LogoSection';
 import MiniDrawerStyled from './MiniDrawerStyled';
+import { ReactComponent as Cp0xLogo } from 'assets/images/cp0x-logo.svg';
+import { ReactComponent as MonadLogo } from 'assets/images/monad/monad.svg';
 
-import { MenuOrientation } from 'config';
+import { DASHBOARD_PATH, MenuOrientation } from 'config';
 import useConfig from 'hooks/useConfig';
 import { drawerWidth } from 'store/constant';
 
@@ -35,8 +37,9 @@ function Sidebar() {
 
   const logo = useMemo(
     () => (
-      <Box sx={{ display: 'flex', p: 2 }}>
-        <LogoSection />
+      <Box component={RouterLink} to={DASHBOARD_PATH} aria-label="theme-logo" sx={{ display: 'flex', alignItems: 'center', p: 2 }}>
+        <MonadLogo style={{ width: 90, height: 20 }} />
+        <Cp0xLogo style={{ width: 50, height: 30 }} />
       </Box>
     ),
     []

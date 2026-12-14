@@ -96,52 +96,26 @@ const DelegateTab = (props: Props) => {
   }, [canSubmit, inputAmount, findFreeWithdrawId, writeContract, chainConfig.contracts.StakingContract]);
 
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, padding: 0 }}>
+    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
       <Box
         sx={{
           display: 'flex',
           flexDirection: 'column',
-          gap: 1,
-          padding: '20px',
-          bgcolor: theme.palette.background.default,
-          borderBottomLeftRadius: '12px',
-          borderBottomRightRadius: '12px'
+          gap: 1.5,
+          p: 2,
+          bgcolor: 'var(--surface3)',
+          color: theme.palette.text.primary,
+          borderRadius: 'var(--r-card)'
         }}
       >
-        <Box
-          sx={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            width: '100%',
-            height: '80px',
-            alignItems: 'center',
-            marginBottom: '20px',
-            marginTop: '15px'
-          }}
-        >
-          <Box
-            sx={{
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'space-between',
-              height: '100%',
-              width: '100%'
-            }}
-          >
+        <Box>
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
             <Typography variant="body2" color="text.main" fontWeight="bold">
               Undelegate
             </Typography>
             <Typography variant="body2">Undelegate Amount:</Typography>
           </Box>
-          <Box
-            sx={{
-              paddingRight: '20px',
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'center',
-              alignItems: 'center'
-            }}
-          ></Box>
+          <Box sx={{ display: 'none' }}></Box>
         </Box>
         <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
           <CustomInput
@@ -164,7 +138,15 @@ const DelegateTab = (props: Props) => {
           sx={{
             display: 'flex',
             gap: 1,
-            mb: 2
+            '& .MuiButton-root': {
+              flex: 1,
+              minWidth: 0,
+              minHeight: 32,
+              px: 1,
+              py: 0,
+              borderRadius: 'var(--r-pill)',
+              fontSize: 'var(--t-meta-size)'
+            }
           }}
         >
           <Button
@@ -172,11 +154,11 @@ const DelegateTab = (props: Props) => {
             size="small"
             onClick={() => handlePercentClick(25)}
             // disabled={isInputDisabled}
-            sx={{
-              flex: 1,
-              bgcolor: activePercentage === 25 ? theme.palette.secondary.main : 'transparent',
-              color: activePercentage === 25 ? theme.palette.background.paper : 'inherit'
-            }}
+            sx={
+              activePercentage === 25
+                ? { bgcolor: 'primary.light', color: 'primary.main', '&:hover': { bgcolor: 'primary.light' } }
+                : undefined
+            }
           >
             25%
           </Button>
@@ -185,11 +167,11 @@ const DelegateTab = (props: Props) => {
             size="small"
             onClick={() => handlePercentClick(50)}
             // disabled={isInputDisabled}
-            sx={{
-              flex: 1,
-              bgcolor: activePercentage === 50 ? theme.palette.secondary.main : 'transparent',
-              color: activePercentage === 50 ? theme.palette.background.paper : 'inherit'
-            }}
+            sx={
+              activePercentage === 50
+                ? { bgcolor: 'primary.light', color: 'primary.main', '&:hover': { bgcolor: 'primary.light' } }
+                : undefined
+            }
           >
             50%
           </Button>
@@ -198,11 +180,11 @@ const DelegateTab = (props: Props) => {
             size="small"
             onClick={() => handlePercentClick(75)}
             // disabled={isInputDisabled}
-            sx={{
-              flex: 1,
-              bgcolor: activePercentage === 75 ? theme.palette.secondary.main : 'transparent',
-              color: activePercentage === 75 ? theme.palette.background.paper : 'inherit'
-            }}
+            sx={
+              activePercentage === 75
+                ? { bgcolor: 'primary.light', color: 'primary.main', '&:hover': { bgcolor: 'primary.light' } }
+                : undefined
+            }
           >
             75%
           </Button>
@@ -211,38 +193,19 @@ const DelegateTab = (props: Props) => {
             size="small"
             onClick={() => handlePercentClick(100)}
             // disabled={isInputDisabled}
-            sx={{
-              flex: 1,
-              bgcolor: activePercentage === 100 ? theme.palette.secondary.main : 'transparent',
-              color: activePercentage === 100 ? theme.palette.background.paper : 'inherit'
-            }}
+            sx={
+              activePercentage === 100
+                ? { bgcolor: 'primary.light', color: 'primary.main', '&:hover': { bgcolor: 'primary.light' } }
+                : undefined
+            }
           >
             Max
           </Button>
         </Box>
       </Box>
 
-      <Box
-        sx={{
-          width: '100%',
-          padding: '25px 20px',
-          border: '1px solid',
-          borderTop: 'none',
-          borderBottomLeftRadius: '12px',
-          borderBottomRightRadius: '12px',
-          borderColor: theme.palette.grey[800],
-          mt: '-25px'
-        }}
-      >
-        <Box
-          sx={{
-            display: 'flex',
-            flexDirection: 'column',
-            width: '100%',
-            backgroundColor: theme.palette.background.paper,
-            margin: '10px 0'
-          }}
-        >
+      <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5, px: 1, '& .MuiTypography-body2': { color: 'text.secondary' } }}>
           <Typography variant="h4" fontWeight="normal">
             Balance: {parseFloat(formatEther(delegatorData?.stake || 0n)).toFixed(4)} MON
           </Typography>
@@ -264,14 +227,7 @@ const DelegateTab = (props: Props) => {
           color="primary"
           onClick={handleUndelegate}
           disabled={!canSubmit || isPending}
-          sx={{
-            height: '58px',
-            width: '100%',
-            marginTop: '20px',
-            fontFamily: 'Roboto, Arial, sans-serif',
-            fontSize: '18px',
-            fontWeight: 700
-          }}
+          sx={{ width: '100%' }}
         >
           Undelegate
         </Button>
